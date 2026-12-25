@@ -38,8 +38,9 @@
   .music.paused .disc{animation:none;}
   .music .note{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--gold)}
   .mhint{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(10px);z-index:70;
-    background:rgba(26,26,26,.82);color:#f3ede0;font-size:12px;letter-spacing:.14em;
-    padding:8px 16px;border-radius:20px;opacity:0;transition:opacity .4s,transform .4s;pointer-events:none;white-space:nowrap}
+    background:rgba(26,26,26,.82);color:#f3ede0;font-size:12px;letter-spacing:.08em;line-height:1.5;
+    padding:8px 16px;border-radius:14px;opacity:0;transition:opacity .4s,transform .4s;pointer-events:none;
+    max-width:86vw;width:max-content;text-align:center;word-break:break-all}
   .mhint.show{opacity:1;transform:translateX(-50%) translateY(0)}
   @keyframes spin{to{transform:rotate(360deg);}}
 
@@ -255,10 +256,11 @@
         showHint('♪ 音乐播放中', 2000);
       }).catch(function(err){
         setBtn(false);
-        var msg = '音乐未能播放';
-        if(err && err.name === 'NotSupportedError') msg = '浏览器不支持该音频格式';
-        else if(err && err.name === 'NotAllowedError') msg = '请再点一次屏幕（或右下角 ♪）允许播放音乐';
-        showHint(msg + '，点右下角 ♪ 重试', 6000);
+        var name = (err && err.name) ? err.name : '未知';
+        var msg = (err && err.message) ? err.message : '无描述';
+        var rs = bgm.readyState, ns = bgm.networkState, src = bgm.currentSrc || '(空)';
+        showHint('播放失败 [' + name + '] ' + msg + ' | ready=' + rs + ' net=' + ns + ' src=' + src, 15000);
+        if(window.console) console.warn('audio play error:', name, msg, 'readyState=' + bgm.readyState, 'src=' + bgm.currentSrc);
       });
     }
   }
