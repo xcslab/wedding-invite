@@ -96,10 +96,10 @@
   .orn .d{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);}
 
   /* ---------- 信息页 ---------- */
-  .info{position:relative;height:1240px;overflow:hidden;}
+  .info{position:relative;height:1140px;overflow:hidden;}
   .info img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
   .info .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.42) 40%,rgba(255,255,255,.66));}
-  .info .card{position:absolute;left:120px;right:120px;top:170px;bottom:170px;
+  .info .card{position:absolute;left:120px;right:120px;top:148px;bottom:148px;
     border:1px solid rgba(184,154,90,.55);padding:90px 80px;text-align:center;
     background:rgba(250,249,246,.55);backdrop-filter:blur(2px);}
   .info .card .frame{position:absolute;inset:14px;border:1px solid rgba(184,154,90,.35);}
@@ -112,11 +112,11 @@
   .info .venue small{display:block;margin-top:20px;font-size:23px;color:#777;letter-spacing:2px;line-height:1.9;}
 
   /* ---------- 照片集 ---------- */
-  .gallery{padding:110px 100px 40px;background:var(--paper);}
-  .gallery .head{text-align:center;margin-bottom:80px;}
+  .gallery{padding:92px 100px 36px;background:var(--paper);}
+  .gallery .head{text-align:center;margin-bottom:56px;}
   .gallery .head h2{font-size:46px;font-weight:600;letter-spacing:12px;}
   .gallery .head p{margin-top:20px;font-size:22px;letter-spacing:8px;color:var(--muted);}
-  .shot{position:relative;margin-bottom:120px;}
+  .shot{position:relative;margin-bottom:100px;}
   .ghost{position:absolute;font-size:230px;line-height:.8;font-weight:600;
     color:rgba(184,154,90,.13);z-index:0;pointer-events:none;user-select:none;}
 
@@ -158,7 +158,7 @@
   .s-wide .xi-seal::after{content:"";position:absolute;inset:7px;border:1px solid rgba(247,231,200,.55);}
 
   /* 叁 · 偏移双框 + 竖排题字 */
-  .s-frame{position:relative;padding:80px 0 100px;height:990px;}
+  .s-frame{position:relative;padding:80px 0 60px;height:900px;}
   .s-frame .fr{position:absolute;left:160px;top:40px;width:710px;height:850px;
     border:1px solid rgba(184,154,90,.7);z-index:0;}
   .s-frame .fr::after{content:"";position:absolute;left:-1px;top:-1px;width:14px;height:14px;
@@ -186,6 +186,9 @@
   .pola.front{--rot:-2.4deg;left:130px;top:60px;padding:24px 24px 124px;transform:rotate(-2.4deg);z-index:2;
     box-shadow:0 14px 30px rgba(0,0,0,.12),0 30px 70px rgba(0,0,0,.18);}
   .pola.front .pic img{object-position:46% 24%;}
+  .pola.back{--rot:5.5deg;right:14px;top:352px;padding:16px 16px 80px;transform:rotate(5.5deg);z-index:1;
+    width:340px;box-shadow:0 10px 22px rgba(0,0,0,.10),0 24px 54px rgba(0,0,0,.14);}
+  .pola.back .pic{height:420px;}
   .pola .brk{position:absolute;width:46px;height:46px;z-index:4;pointer-events:none;
     filter:drop-shadow(0 1px 3px rgba(0,0,0,.45));}
   .pola .brk.tl{left:46px;top:46px;border-left:2px solid var(--gold);border-top:2px solid var(--gold);}
@@ -200,16 +203,16 @@
   /* 伍 · 主纱双联（一竖一横） */
   .s-dip{position:relative;height:840px;padding:20px 0 40px;}
   .s-dip .a,.s-dip .b{position:absolute;overflow:hidden;box-shadow:0 24px 62px rgba(0,0,0,.16);}
-  .s-dip .a{left:0;top:0;width:420px;height:740px;}
-  .s-dip .b{right:0;top:44px;width:420px;height:300px;border:14px solid #fff;}
+  .s-dip .a{left:0;top:10px;width:474px;height:800px;}
+  .s-dip .b{right:0;top:44px;width:400px;height:470px;border:14px solid #fff;}
   .s-dip .a img,.s-dip .b img{width:100%;height:100%;object-fit:cover;}
   .s-dip .a img{object-position:50% 24%;}
   .s-dip .b img{object-position:50% 50%;}
-  .s-dip .rule{position:absolute;right:0;top:668px;width:232px;height:1px;transform-origin:right center;
+  .s-dip .rule{position:absolute;right:0;top:724px;width:232px;height:1px;transform-origin:right center;
     background:linear-gradient(90deg,rgba(184,154,90,0),var(--gold));}
-  .s-dip .dia{position:absolute;right:1px;top:708px;width:11px;height:11px;z-index:2;
+  .s-dip .dia{position:absolute;right:1px;top:764px;width:11px;height:11px;z-index:2;
     background:var(--gold);transform:rotate(45deg);}
-  .s-dip .tag{position:absolute;right:0;top:430px;width:420px;text-align:right;}
+  .s-dip .tag{position:absolute;right:0;top:552px;width:420px;text-align:right;}
   .s-dip .tag .n{font-size:19px;color:var(--gold);letter-spacing:5px;}
   .s-dip .tag .t{margin-top:14px;font-size:31px;letter-spacing:7px;font-weight:500;}
   .s-dip .tag .q{margin-top:16px;font-size:22px;color:var(--muted);letter-spacing:4px;}
@@ -218,14 +221,14 @@
   .s-circ{position:relative;height:1140px;padding:30px 0 0;}
   .s-circ .c1{position:absolute;left:162px;top:0;width:556px;height:556px;overflow:hidden;
     border-radius:50%;box-shadow:0 26px 66px rgba(0,0,0,.18);}
-  .s-circ .c2{position:absolute;left:600px;top:470px;width:250px;height:250px;overflow:hidden;
+  .s-circ .c2{position:absolute;left:606px;top:396px;width:272px;height:272px;overflow:hidden;z-index:3;
     border-radius:50%;border:12px solid #fff;box-shadow:0 18px 44px rgba(0,0,0,.18);z-index:3;}
   .s-circ .c1 img,.s-circ .c2 img{width:100%;height:100%;object-fit:cover;}
   .s-circ .c1 img{object-position:50% 11%;}
   .s-circ .c2 img{object-position:50% 13%;}
   .s-circ .ring{position:absolute;left:140px;top:-22px;width:600px;height:600px;border-radius:50%;
     border:1px solid rgba(184,154,90,.42);z-index:0;}
-  .s-circ .strip{position:absolute;left:40px;top:700px;width:800px;height:290px;overflow:hidden;
+  .s-circ .strip{position:absolute;left:0;top:624px;width:880px;height:330px;overflow:hidden;
     box-shadow:0 20px 52px rgba(0,0,0,.15);}
   .s-circ .strip img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;}
   .s-circ .cap{position:absolute;left:0;right:0;top:1042px;text-align:center;}
@@ -249,20 +252,20 @@
   .s-gate2 .cap{position:absolute;left:0;right:0;top:814px;text-align:center;}
 
   /* 捌 · 粉色 散落三张 */
-  .s-scat{position:relative;height:1180px;padding:40px 0 0;}
+  .s-scat{position:relative;height:1030px;padding:40px 0 0;}
   .s-scat .cd{position:absolute;background:#fff;padding:16px 16px 46px;box-sizing:border-box;
     --rot:0deg;transform:rotate(var(--rot));
     box-shadow:0 16px 34px rgba(0,0,0,.12),0 30px 66px rgba(0,0,0,.16);}
   .s-scat .cd img{display:block;width:100%;object-fit:cover;}
-  .s-scat .cd.c1{left:0;top:30px;width:372px;--rot:-6deg;}
-  .s-scat .cd.c1 img{height:452px;object-position:50% 24%;}
-  .s-scat .cd.c2{right:0;top:26px;width:336px;--rot:4.5deg;}
-  .s-scat .cd.c2 img{height:412px;object-position:50% 26%;}
-  .s-scat .cd.c3{left:172px;top:486px;width:468px;--rot:-3deg;z-index:3;}
-  .s-scat .cd.c3 img{height:294px;object-position:50% 42%;}
+  .s-scat .cd.c1{left:0;top:16px;width:400px;--rot:-6deg;}
+  .s-scat .cd.c1 img{height:480px;object-position:50% 24%;}
+  .s-scat .cd.c2{right:0;top:0;width:360px;--rot:4.5deg;}
+  .s-scat .cd.c2 img{height:440px;object-position:50% 26%;}
+  .s-scat .cd.c3{left:150px;top:500px;width:520px;--rot:-3deg;z-index:3;}
+  .s-scat .cd.c3 img{height:330px;object-position:50% 42%;}
   .s-scat .cd b{position:absolute;left:22px;top:26px;font-weight:400;font-size:15px;
     color:var(--gold);letter-spacing:4px;}
-  .s-scat .cap{position:absolute;left:0;right:0;top:960px;text-align:center;}
+  .s-scat .cap{position:absolute;left:0;right:0;top:924px;text-align:center;}
   .s-scat .orn{position:absolute;right:14px;top:846px;z-index:1;font-size:64px;line-height:1;
     color:rgba(184,154,90,.30);}
 
@@ -282,6 +285,7 @@
   .s-frame.in .ph{animation:aWipe 1.15s .3s cubic-bezier(.16,.84,.28,1) both;}
   .s-frame.in .sn{animation:aDown .8s .2s both;}
   .s-pola.in .pola.front{animation:aDrop 1.2s cubic-bezier(.18,.9,.28,1) both;}
+  .s-pola.in .pola.back{animation:aDrop 1.2s .26s cubic-bezier(.18,.9,.28,1) both;}
   .s-pola.in .brk{animation:aGrow .8s .85s cubic-bezier(.2,1.4,.4,1) both;}
   .s-dip.in .a{animation:aLeft 1.15s cubic-bezier(.16,.84,.28,1) both;}
   .s-dip.in .b{animation:aRight 1.15s .22s cubic-bezier(.16,.84,.28,1) both;}
@@ -355,7 +359,7 @@
   }
 
   /* ---------- 封底 ---------- */
-  .close{position:relative;height:1240px;overflow:hidden;}
+  .close{position:relative;height:1140px;overflow:hidden;}
   .close img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
   .close .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,20,0) 30%,rgba(20,20,20,.62) 100%);}
   .close .txt{position:absolute;bottom:110px;left:0;right:0;text-align:center;color:#fff;}
@@ -395,7 +399,7 @@
 
   <!-- 封面 -->
   <section class="cover kb">
-    <img src="assets/hero.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAADQAwCdASoUAA0APp1Amkilo6KhMAgAsBOJZwAAPdY3CeqdRMr03IAA/RTeoDIk+2lpZhq3oAqokas88gRCnSQKKPYmxlH36wTbWPSL7DDcAAAA');background-size:cover;background-position:center">
+    <img src="assets/hero.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAADwBACdASoUABwAPpU8lUgloyIhMAwAsBKJYwC7ABKgOB21yGYutb81i/0E+TgLsWAA7KO2Ei//d5e251qFa9kVWy+4KgItaso3uNmH7EdZ/zovS2JffClXHStont1/cyMWuWii0DXLo6icxqTf8qJ4S1ZfgU+7SeOU08Wo0zrNNoJ6276Ml0JVGxQoQ+ZR6wLeC/tP1h4h8P3NeRBsgwAZGZFBxp5Bf86/4GIxewqTBrxVy5TKggAA');background-size:cover;background-position:center">
     <div class="veil"></div>
     <div class="top">
       <h1 class="serif">囍</h1>
@@ -420,7 +424,7 @@
 
   <!-- 婚礼信息 -->
   <section class="info">
-    <img src="assets/vista.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAAAwBACdASoUAA0APp1Amkilo6KhMAgAsBOJZgCdMoR4GCm923Ue6IWEeoAA/vB+jKLFT6bWbFcf27h2RhjJvQp7UIy5AMy6tLYeDfA4vFyIUm64zp5n18jZDOWROcAA');background-size:cover;background-position:center">
+    <img src="assets/vista.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAADwBACdASoUABUAPp1Cmkmlo6IhKA1QsBOJZwDLLA9uj/bXR0Hw4z8xkJoJtqqk+IAA/thSsmLXxO7DI2uXTh0ifTkLzrOLmWazvmxzHs/c79rqKW9FvS9w6NocF7A4sIb7ieomfW0UQIA7n7X29vN4b9RGZ9IIBOT1+FvEweZ4eyQd+j2sojML2VbUy+D3HLFyR6U+sPgTsWiShAAAAA==');background-size:cover;background-position:center">
     <div class="veil"></div>
     <div class="card">
       <div class="frame"></div>
@@ -444,7 +448,7 @@
     <div class="shot s-arch reveal">
       <div class="ghost serif">壹</div>
       <div class="ph kb">
-        <img src="assets/p1.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADwAwCdASoUAA0APp0+mkiloyKhMAgAsBOJZQC7AB4De0Ph7NegAaCkAPj1Xt1JpMXIHoqOsLMEIbRmxzYD1XWFj971G5b8RXfc3g5W1X7fg/TXvSgeOno+bXaKfgAA');background-size:cover;background-position:center">
+        <img src="assets/p1.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRuIAAABXRUJQVlA4INYAAAAwBQCdASoUAB0APp1EnEolo6KhqAqosBOJZQCCvgJRy8zc5KZ3ApLgpxW5f0Z5oO3TIAD+hbDvPEcedTq5PUBQusV+3qe/g5Z5aCxrWhlE5U99vOiYoh2420NxHhuYN31N0YZY/v9Pf6heE0A6C/Qf3uc3t8434Kz+rNCnIJBZ82shVdxf/IFOSE+D3RJ4TsmmNXTYSMi/ydph8/zY5hVNScAl5QfsQxEWydeHi8/0VESqQL5Q8VHcdsl9ui/r3nUKZpxOFNy9PPlaefJp+gbqTsihWigA');background-size:cover;background-position:center">
         <span class="inner"></span>
       </div>
       <div class="cap-c stg">
@@ -458,7 +462,7 @@
     <!-- 贰 · 全幅叠字 -->
     <div class="shot s-wide reveal">
       <div class="ph kb">
-        <img src="assets/p2.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRoAAAABXRUJQVlA4IHQAAACQBACdASoUAA0APp0+mUgloyKhMAgAsBOJbACdMoR3AClr57oOI21op9wW9AAA/umQbZF4NHC0pSLgkGu1bI4G+I6uf5SyzzWWjpCf/wV5n7jKt/NF08n+IMSu96SNJzq8StDa/UKpumhccocpNhQhXP2gAA==');background-size:cover;background-position:center">
+        <img src="assets/p2.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRhYBAABXRUJQVlA4IAoBAABQBQCdASoUABEAPp1GnUslo6KhqAgAsBOJbACdMt6497pEgBA6A/fFEj5NPa8LMMYB6QAA/vLlCR0vmQX77c/6++VEdyNpfrHjs3qJHs707PknJOnNtvCy9pE71fcXPM4SjX1ro5boKi/rg5YyqJXW7/aLzoBXprPzyWT3py4WPk07ICbNtvYM3AOBy4L92N9Ltcmd47f2C3oYs0uNeyTLKpjgddngHmnlSgsjuu9eOzrGbIZLg/qHIJKm/iXESgxsAAw89NWJy5dFnsTLgy+6BxqBds5OEZt7TNQ43G1LoO1L5jnkSHQve2sGpsJQg3RzjWuQwrWE9dx5YnCsfh6bgbnmohLGxxYgAA==');background-size:cover;background-position:center">
         <div class="veil2"></div>
         <div class="xi-seal serif">囍</div>
         <div class="txt">
@@ -480,14 +484,17 @@
         <span class="l"></span>
         <span class="t serif">户外 · 花拱门</span>
       </div>
-      <div class="ph kb"><img src="assets/p3.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAADQAwCdASoUAA0APp1Amkilo6KhMAgAsBOJZACdL1AB0Opzlk0/2JIA/u2zsdGzOf/ArNIRd4QZCJgm5a/10aVBOXNpbtForW5YtASuyuRvj7wgPQR2PX1KB+6x1jvcFGOp1ZoA');background-size:cover;background-position:center"></div>
+      <div class="ph kb"><img src="assets/p3.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRgABAABXRUJQVlA4IPQAAACwBQCdASoUABgAPp1Gnkslo6KhqAgAsBOJZACdMtPft0mglIwNVe3wN0v7AvXCejN8HS7fZAAA/qoVPsEKd1C6tNcf+eUtXdmgWoL0vWYutpiDZtMNo9lJfm5LIvSHf2HRuWBUUCCznPqgLiPi9sMNQwDTtljhGVMtjNtbU7ne6Gaq+H7Tez3f1qIbzLhjwlZGlohZpYagRymrInPB3r0pjMEVeUXuM6zqRfMdh+th8DCKfTVK54lIzWTI/y1pFNw2MKCyJWsXb+/rbNBKd+tsBK++3u1jbqJZOZLGN7mWjJqEXWK4FJSl5YxnlpykMM9mQAAA');background-size:cover;background-position:center"></div>
     </div>
 
     <!-- 肆 · 拍立得 -->
     <div class="shot s-pola reveal">
+      <div class="pola back">
+        <div class="pic kb"><img src="assets/p15.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRhoBAABXRUJQVlA4IA4BAAAwBgCdASoUABsAPp1GnUslo6KhqAgAsBOJQBYj3EcDJgDySjwgE+DC31T7sdUKytY0JTcnMpoUFT6AAP7rF4nkFyK+ml6ApgWwtOh9V8lXwiFeadDI8x/73ZinSBJ0PShSDMHcEoLOm1gtXpD3Yg7ZHlRW9z08oqajZ+zbd7zYwNA+K+fQmlrseJyitriRNUUNqwyLph9o16MCfoI0YHnvGiHzodbKb789zFabK6e6Bj/+H/8PBKm4+EoTXpVS5JYe6F9qJRX37K3G9bhTfx7nJM2VbL/SKW2oy7D7WAz/lhWpFoodyOYar2vucBHO8Huwto3L7MAGigy3/larii8yYD6/eD68hnmiSNvAAAA=')"></div>
+      </div>
       <div class="pola front">
         <span class="brk tl"></span><span class="brk br"></span>
-        <div class="pic kb"><img src="assets/p4.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRnIAAABXRUJQVlA4IGYAAABQBACdASoUAA0APp1Amkilo6KhMAgAsBOJQBOmUABWoAwxLfMIhHJND84AAP7yfbtSQaJZYZOpXYOzU3AkyMg4qeB9ndRvAUwagCN0bTdlF3AZshJ4icZWi+ikM/J4kfdLgZV07AA=');background-size:cover;background-position:center"></div>
+        <div class="pic kb"><img src="assets/p4.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRhwBAABXRUJQVlA4IBABAADQBQCdASoUABgAPp1Em0qlo6IhqAqosBOJQBWGaZ7IDZCDYHG2L+NaiJ0BRtdMC3HxQWT2XOp4AP7oqGA7ZQBFhrqqRifliArnYm9njxONJ3Q+N+rGc3ZDG3OsZWHIkp8RNAN4Wai6O8vCIXTCor3yRzO78NUg+f3F0fSPIx4JqBra7+3LvHEff5E3DfRemSHo0YPlo4DkCkx/RO0vheUEz2ye64iczqiHx2oZf3xs3+8nICbKeNZCBbU069BPlXhKde4/vpI0aNTT4iroeu41dWG/UesIXrmPEshCyKJhtiEFVkCCp25HitLXnGHqNzPo+46dy/JDo7yNjb2d5F2xM920I6AMmKDGYcNHLcAAAA==');background-size:cover;background-position:center"></div>
         <div class="hand serif stg"><b>肆 · NO.4 · 甜粉花窗</b><i>柴米油盐 · 皆是浪漫</i></div>
       </div>
     </div>
@@ -496,8 +503,8 @@
     <div class="shot s-dip reveal">
       <div class="rule"></div>
       <div class="dia"></div>
-      <div class="a kb"><img src="assets/p6.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRpAAAABXRUJQVlA4IIQAAABQBQCdASoUAB4APok8lUglI6IhN/qoAKARCWcAw6wekQ7APDASs6C95+JJwXRjvr0gngAA/ftwidWzm8Z5wKA1wQfLfRLlpO11xdOdKXryAm+uiwNDNDBrNKQPGbXiObaoXw1qstehDc8UH6v8twbkGcZ5WCDLvrIviwgGIZ7yuSYAAAA=');background-size:cover;background-position:center"></div>
-      <div class="b kb"><img src="assets/p5.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRlwAAABXRUJQVlA4IFAAAACwAwCdASoUAA0APp0+m0iloyKhMAgAsBOJZwAAMgN8I0sR0+AXgAD+qZErfYtOa2ZsTnS+d75uiec/BawY1NYoeCbVtkkxm64Zm/4rusAAAA==');background-size:cover;background-position:center"></div>
+      <div class="a kb"><img src="assets/p6.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAABwBQCdASoUACIAPp1AmEglpCIhKq34sBOJZwDM0BZs7i3lQtVD5UBRHrx4vW9haaYhOfmAAP7qhRm9U7mML/RW79lrG6vNXdh92HP/JfeuSK/ECLADZKCQ1XptZGi1GIZU0q70Fk0OfpV1DjhLJad3rYiuyZctc2QDyhICahafHlp4kKJf0Zbs8U+nT9yRJOC0PJIOadqKZGoKfJOSUw5GRSEKQgAA');background-size:cover;background-position:center"></div>
+      <div class="b kb"><img src="assets/p5.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAABwBQCdASoUABgAPp0+nEmloyKhMBgIALATiWUAuzLaaM35Fg5JnckGK96gb59Aro2pCTRQAP4UapiVLMWXuJ7Mcjq1T9HiVXtv19PtCi17/ykEg9Xt93ZQTv4sm3FUqIobCDwRiBE/+SfDjAiSwTxXanMvtQlV3EC+gagMmyeRGCb5lJ31vAOLCt7evRdIE/Y+Q9F92pPA6OCnsNyEw70flfR8qSB4/oTOEFCwfPXehJDubXCnD/mIRR/M6wHArgGwWylSU04lv4wAAAA=');background-size:cover;background-position:center"></div>
       <div class="tag stg">
         <div class="n">伍 · NO.5</div>
         <div class="t serif">白纱 · 逆光</div>
@@ -508,9 +515,9 @@
     <!-- 陆 · 古装双圆 + 横条 -->
     <div class="shot s-circ reveal">
       <div class="ring"></div>
-      <div class="c1 kb"><img src="assets/p7.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRuAAAABXRUJQVlA4INQAAACQBQCdASoUAB4APp06mkiloyKhMBgMALATiWgAnTKEf1ALmrcVXimwg3ny8DBiED986DxqIADePaNpT8rhuZ27uZZ1FM8jEqRl2V5gHV+EkiG8TtZc+vgAcsFX/kteGn9rf9lOlvzn/biLJBdrhxAkW08xafVZu/zoXAP/C21yCMt1E7Wt7LnlTNQZoL0P4kBdboieeNrkgt9Q0sn46VqiqvO1I+PoUOhP6r6ATGzTIlXHjgMrWtS5HBcq3vDnqPEgtKXUmLujVIlFFnEgQ0E1oExAAA==');background-size:cover;background-position:center"></div>
-      <div class="c2 kb"><img src="assets/p8.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAAAwBgCdASoUAB4APp0+m0mloyIhMBgIALATiWIAnTKDNvZ/wDcArB2sgzLEnvwe9L/PgjjQHutJF4YAAP7uwuABKT/LDtsNUbVGVvnu9Yyvx7nr4v7rnmVpbqVzMUJyMYU56KOp6wcTMu4ObO7JLOlJoZK6CMpVdeTG/okHJVMFN5gj7WznndVFoDMeRpDrA4OF/2gNIh332qXCTNYLxTk9pqQZ+vdsQiyUsv4vVTjtUQAA');background-size:cover;background-position:center"></div>
-      <div class="strip kb"><img src="assets/p9.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAADwAwCdASoUAA0APp0+mkgloyKhMAgAsBOJagCdMoRwN5AAHdIM9riUAP5NJwVBS44xz1qtBM/TFIffoAOwcQHOI+8KqBdfPE7Yzr4uink//ETkYW+p9Vr/YM6qzA88Pm0/FCqRvEDY2GaPGF37rR4ZtU5+N8ePLgAAAA==');background-size:cover;background-position:center"></div>
+      <div class="c1 kb"><img src="assets/p7.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRhYBAABXRUJQVlA4IAoBAACQBgCdASoUABQAPp1In0slpCKhqAgAsBOJbACdMuN+Haall3eayVJ+OwbKO0dR6rUG9Qf5wRvtG7SltJlgAPk8i4pdmDpxZ8sdk9vE8W3h2TCQOMIAAoGY8YL12w9rFycbkdGC1oWX1xztGYbpOtJ86X9AHo4M53+vSpbq7HYa8KSOagPpEIQPjZxmYg3tpVIJTD9dLsugv/iHo3d6x6oqGI1DP21V7lQJlHpOtHnJVfRBmRxe6BjtbjxugYPkBgu7+u7gX9juWxQchJCx6rweuZNSrgAf9mu5dD2epw/s/K72SFe0t/XseUJjWcPHxHJ37wcrD9U3sWXrOB1ZAFib2jXRTeFuidQAAA==');background-size:cover;background-position:center"></div>
+      <div class="c2 kb"><img src="assets/p8.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRvwAAABXRUJQVlA4IPAAAABQBQCdASoUABQAPp1EnEolo6KhqAqosBOJZACo9YxEcESSKWxwOwDp1KKjgT74L78XWkAA/tD8Gdg1lv03QtCmEyCm3GvqCMr8VIg64so0ITVrZ1qqXdnGjcR8EXqjvXsnYFhNLSeIVBzKqBuCo3ujkirBKUvWstlfRHAKgZ+Y/gNBSjHDfYCUgO3WvAX6kbvsUo9Dwx5joiPab2K/MMccs4NU8Gmv7ieZ6GNiP3iyBMQkhk7F2K+HUER/hmPlQNoOB2/Fum/QCktZ/PJEzOiqp4qGaLavrc9YVXwRmNr2wnNl8nM15bIY9U/yKz/PAAA=');background-size:cover;background-position:center"></div>
+      <div class="strip kb"><img src="assets/p9.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAABQBACdASoUAAcAPp0+mUgloyKhMAgAsBOJbACdMoRwN5AAQXmFlCJ9iuEAAP6JQizoXdfnTLEOUvgdNQSmThi9f3u460YhDtc7RwVbXr3cPWo1/8RO9VwT0KQGgFsV+zbz3ufQ6MemI/+2n/yNtowwsTvCO2vV8T34AmqlVf7fXSLMPNjfkAgA');background-size:cover;background-position:center"></div>
       <div class="cap stg">
         <div class="n">陆 · NO.6</div>
         <div class="t serif">团扇 · 结发</div>
@@ -520,8 +527,8 @@
 
     <!-- 柒 · 户外双拱门 -->
     <div class="shot s-gate2 reveal">
-      <div class="p l kb"><img src="assets/p10.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRsYAAABXRUJQVlA4ILoAAAAwBgCdASoUAB4APp1Cl0ilpCIhMBgMALATiWgAnTlBUtUQoO7OapCtZbHhmH32z8rjjYPPqW9dMXUAAP73gNCoYXxhgfvYEfBu29W1xKjkULW0+kpR7+gYhh06jAGeSFUbxLOheghQby4A1aIoes/7ELVKynjpJeI1fVbFasGxbKwG9KX+Gz6gXTcou0YDFwqoRKMlKGmqBGCdcoRFfb+WpI3emJM97YMTO+SZL5cad5gq32oMzI0oAAA=');background-size:cover;background-position:center"></div>
-      <div class="p r kb"><img src="assets/p11.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAACQBQCdASoUAB4APp1CnEmlo6KhMBgIALATiUATpm0P6gKknJ9XMUwtW6/3oyCekvOiZbTQeAD+0Qmo+/hwNJdfBVoDQR1jap0ishVX/GZGvnPFPWpSIdodd8i2o3QJ7lu3Fu7UhI50YBGaTfhFZuWs1Mk2GUt52m3M8XaTW7FuS2/KokZIYitGmcETY6lkpwLpoy8BcLCNThpNcgJAAA==');background-size:cover;background-position:center"></div>
+      <div class="p l kb"><img src="assets/p10.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRn4BAABXRUJQVlA4IHIBAADQCACdASoUACkAPp1CmUmlo6IhKrgN+LATiUAXZygqn8GyAUrW9kV0pSBM7DGk3Qbw60ebuz48NI4cbKhrZKhKVdSsXPPmS7b64pdzz+ZgAP7zKUNXvWCXeSEgQZN8uHJTbcAZum3aPzuQgZXTW35D+rDFN19mF6jXcIi2LXdXnxV72/aYcTwwMsR3waV6avtjAf0dtqvs/XZQgElUHvebDtkorKKKpEdDpvRYKL8jhHVjvlIBgpkfbvHWytGxVVcg2O324hOPBTch0m6mDf61CB34GeH/wiYyfLaEa0H/V7FxfjLUF50qwv5i8spdAJWoyDsfouydTNN2c4M34WU5ovxD9RGidveC/L+5srm3Lhubo481YPh+crC8vBVc7rajw8eKrkHf5TbrkSkWMgE6PQoKHjyqE2ER0Wacz8mFokQrJ7PhC0PmrXGD077202L/xZc1v7/86L+L1XV+SvDd2P8D+KY7SOmnGLRxmCmLAAAA');background-size:cover;background-position:center"></div>
+      <div class="p r kb"><img src="assets/p11.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRoIBAABXRUJQVlA4IHYBAADwBwCdASoUACkAPp1EnEolo6KhqqgAsBOJQBOmWgICQOQI/+0h8Bq2V7q11wMCd9U9flQP7p+n3E25aET+61AAs9vhXm463PAA/u9RV6Jxu7LFbEyGHCptGs5GmecylMAmlpxbqvu31kV8Apt8nrnEu52CeP1PyPvBiT8N9HYTEP+xb9H1gdo5KBbcY+cJrlcAIFgV8aCRfdVjph3cQqz77MRx/B7RM8s4kRB+AWjlC2sMr/mizvnovbEWi2mtZSOTTkCw7X3V5BuDznvJ4RfWnNIHzX7tfdLKQM5b2ax46n02qWaUQzH6XdwV4GTsdv2uIOmq4c4ZkrxU6G3ozf3HLsJ3yzT19vYxp8JYLgaxIphjWGzfu+XgCH8MwRZSIBKZefx5K8NzlMgshCR+kj9V3oy84g/shqjByEP/kZ39eLqvNtBj+SKdRW1/HvoHjx8g/3o4/ySOg6Eeu/IFw+XLZJHzvy//mhM4kx33QIHnQoV3EAAAAA==');background-size:cover;background-position:center"></div>
       <div class="seam"></div>
       <div class="dia"></div>
       <div class="cap stg">
@@ -533,9 +540,9 @@
 
     <!-- 捌 · 粉色散落三张 -->
     <div class="shot s-scat reveal">
-      <div class="cd c1 kb"><img src="assets/p12.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAACwBQCdASoUAB4APp1EnUqlo6KhqAqosBOJQBOmUI8tApEm5oOOr7ao9yPf5+Ze//KVqvrFRKAA+OW9a/eM7hfU+H78poEJ30gQyGCeP0xSSq5o7eqv6tWFF0SKtoXwcT00L+6qUoJSI4nwhqId/9I6WaR2o159kvXiYMCPg+9IcnsY4I2gzqsnh5hmGX5cx9Q7IG884x3ITAjHc21uC+zzvVv4AA==');background-size:cover;background-position:center"><b>NO.8 · 一</b></div>
-      <div class="cd c2 kb"><img src="assets/p13.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAADwBQCdASoUAB4APpE8l0glo6IhN/VYALASCWMAuzOE/AgU04u7z2IDnFHDdvcyOGyfb4fJ1QZegAD+TQjodJK4lu1Ys0ooN0zAt/DDk7rKolDYL9+l2r2K2+ruMeKlZ6Xys4CVOaMToPOi7kYFnN7ZBhh1LeBzAAr03unDqFfau9BEsWupAh6q9yQWHXNQMAAAAA==');background-size:cover;background-position:center"><b>NO.8 · 二</b></div>
-      <div class="cd c3 kb"><img src="assets/p14.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADwAwCdASoUAA0APp0+mUgloyKhMAgAsBOJYwCdMoABb2rAf2HBhAfAAP7sLqLjTJwltlJCBWAfbzi1XPFEBMuLqN1mF5Urmtoec6/+KRUbKBHqevHRaStMAy9AHFdUAAA=');background-size:cover;background-position:center"><b>NO.8 · 三</b></div>
+      <div class="cd c1 kb"><img src="assets/p12.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRiQBAABXRUJQVlA4IBgBAACwBQCdASoUABoAPp1InkslpCKhqAgAsBOJYgCdMoAvWrOAT8fK5PZaRgz+P1ZPXUcRnf8qbgAA/u3pf+MDvzeBmOt8VBLa3jE/79/exQHfCDcitNAVz3a8pHZr8ZNFNdO+eXwgDG9Kg/Xnim4uqzNRa/y3k8ErhQhY+RhyB3rdTbeKLcG0d7JkGnLz2fWS84HH8tXcxTy0lRjK6g49zOLfrAlAknblH7Ovu4UJ2Kn6H8lEMwTbn7eRu5KOYezBAOrc8Lv/Ik+XjbXaAo6SoRyuq1Gc61tK8uKXMF/5hSKpWfp+zj57Bh3fHR0v1/yiO1/IfczewYadU9pdfD9zoeXsoK7cCxZAi4X9ZHhea7jDb9Yjgb5EfYAA');background-size:cover;background-position:center"><b>NO.8 · 一</b></div>
+      <div class="cd c2 kb"><img src="assets/p13.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRgwBAABXRUJQVlA4IAABAAAQBgCdASoUABsAPp08mkgloyKhMBgMALATiUATpmSW3s4Atjstqdy1YBJJlO4zwgjAwpImLLCtVoAA/k0ihd69ubVardw259vDrfAaCGEj5I88vuNm6SwDsgAsO5yqEefHB/C9ff6UzMH8VItoNEl6GY+TztoDW2aIrCdanj8c+ArTrc7jsXt5WPmzXET4CI9M9rtZsb9etCwxa11GyqsnYz6HXzk+IEY6z6rOQGFXzlnnENf0v2h6dR/o06Un/7Ghb4GR/7epFbiksohOIvRM2Lb0+7MVnKZTqz6tf+BBV4pqfaOnNVzBC+gJ6ES8CMn+5bqUaaSOiWD5TfwrkYAA');background-size:cover;background-position:center"><b>NO.8 · 二</b></div>
+      <div class="cd c3 kb"><img src="assets/p14.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAACwBACdASoUAA4APp0+mUgloyKhMAgAsBOJYgCdMoMYD8ANkIQRWredlhzKhngAAP7snD1r8VClT4AzKPnV94rouDPUVJGQ5hy9+fio219Nj/fdwNGjk+PK3+tvqdmEdtfzWlsM6h0pgPqzS6dTYL55rnpfF47Pli2/JKqUVG57M98rnR4q0P77RKDz0iTmKwWqPAzHBmRZDCEz/JoLaXo/aDgxXoHGNwAAAA==');background-size:cover;background-position:center"><b>NO.8 · 三</b></div>
       <div class="orn serif">囍</div>
       <div class="cap stg">
         <div class="n">捌 · NO.8</div>
@@ -547,7 +554,7 @@
 
   <!-- 封底 -->
   <section class="close kb">
-    <img src="assets/close.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAAAwBACdASoUAA0APp0+mUgloyKhMAgAsBOJZgCdMoR4GCWFqIaXSevwZQAA/tptYTXMCPbnXfuDrqsAFNEr4acWj0KSQs2elAvs3kNrnFOO7WiZ9WmLBrL8wUxyDKHdMKm5MtG5BHvHSgwFegt7JvP2xOvWVMzRFVMAAA==');background-size:cover;background-position:center">
+    <img src="assets/close.jpg" alt="" loading="lazy" decoding="async" style="background-image:url('data:image/webp;base64,UklGRvAAAABXRUJQVlA4IOQAAABwBQCdASoUABUAPp1InkslpCKhqAgAsBOJaACdMoPMvfLEhMTpg3iN9MGFwtTXVp+NBs4oAP7O6ywQ+FWY+x7yYg0jbkgC1XZ3y5eDz+H380jqCl4EZyi0GNbDoZDj7BNvO0k66knjlfnthp7rYl4eRn69vuLPYMixWSc4LtPZ+v2TQru35SU+lrP6SqIL5UH1rBlCQl8Br+NrgRQYjzQyzwjIh4A47R5Dcw2F4jqKKkQBupGYHDb9W+TBY80/ooambhK1wywSUQhzQHXZW8QrdqTZJ5J6/beKeh+d1v0lUhqAAAA=');background-size:cover;background-position:center">
     <div class="veil"></div>
     <div class="txt">
       <h2 class="serif reveal">恭候您的光临</h2>
