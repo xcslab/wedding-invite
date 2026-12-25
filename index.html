@@ -36,8 +36,11 @@
     background:radial-gradient(circle at center,#e6cf9a 0 8px,#b89a5a 9px 14px,#faf9f6 15px);}
   .music.playing .disc{animation:spin 5s linear infinite;}
   .music.paused .disc{animation:none;}
-  .music .note{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-    font-size:26px;color:var(--gold);}
+  .music .note{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--gold)}
+  .mhint{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(10px);z-index:70;
+    background:rgba(26,26,26,.82);color:#f3ede0;font-size:12px;letter-spacing:.14em;
+    padding:8px 16px;border-radius:20px;opacity:0;transition:opacity .4s,transform .4s;pointer-events:none;white-space:nowrap}
+  .mhint.show{opacity:1;transform:translateX(-50%) translateY(0)}
   @keyframes spin{to{transform:rotate(360deg);}}
 
   /* ---------- 飘落花瓣 ---------- */
@@ -132,7 +135,8 @@
 
   <!-- 音乐 -->
   <div class="music paused" id="music"><div class="disc"></div><div class="note">♪</div></div>
-  <audio id="bgm" src="assets/music.mp3" loop preload="auto"></audio>
+  <div class="mhint" id="mhint"></div>
+  <audio id="bgm" src="assets/music-small.mp3" loop preload="auto" playsinline webkit-playsinline></audio>
   <canvas id="petals"></canvas>
 
   <!-- 封面 -->
@@ -224,23 +228,75 @@
   var gate = document.getElementById('gate');
   var bgm = document.getElementById('bgm');
   var btn = document.getElementById('music');
-  var started = false;
+  var hint = document.getElementById('mhint');
+  var started = false, userPaused = false, hintTimer = null;
 
-  function play(){
-    bgm.play().then(function(){
-      btn.classList.add('playing'); btn.classList.remove('paused');
-    }).catch(function(){});
+  function showHint(msg, ms){
+    hint.textContent = msg;
+    hint.classList.add('show');
+    if(hintTimer) clearTimeout(hintTimer);
+    if(ms) hintTimer = setTimeout(function(){ hint.classList.remove('show'); }, ms);
+  }
+  function hideHint(){
+    hint.classList.remove('show');
+    if(hintTimer) clearTimeout(hintTimer);
+  }
+  function setBtn(playing){
+    if(playing){ btn.classList.add('playing'); btn.classList.remove('paused'); }
+    else { btn.classList.remove('playing'); btn.classList.add('paused'); }
+  }
+  function tryPlay(fromUser){
+    if(!fromUser) userPaused = false;
+    var p;
+    try { p = bgm.play(); } catch(e){ p = null; }
+    if(p && p.then){
+      p.then(function(){
+        setBtn(true);
+        showHint('♪ 音乐播放中', 2000);
+      }).catch(function(err){
+        setBtn(false);
+        var msg = '音乐未能播放';
+        if(err && err.name === 'NotSupportedError') msg = '浏览器不支持该音频格式';
+        else if(err && err.name === 'NotAllowedError') msg = '请再点一次屏幕（或右下角 ♪）允许播放音乐';
+        showHint(msg + '，点右下角 ♪ 重试', 6000);
+      });
+    }
   }
   function open(){
     if(started) return; started = true;
     gate.classList.add('gone');
-    play();
+    showHint('音乐加载中…', 8000);
+    tryPlay(true);
+    /* 缓冲不足时自动重试（最多 5 次，间隔递增） */
+    var tries = 0;
+    function retry(){
+      if(bgm.paused && !userPaused && tries < 5){
+        tries++;
+        tryPlay(false);
+        setTimeout(retry, 1500 * tries);
+      }
+    }
+    setTimeout(retry, 2000);
   }
   gate.addEventListener('click', open);
   gate.addEventListener('touchstart', open, {passive:true});
+
   btn.addEventListener('click', function(e){
     e.stopPropagation();
-    if(bgm.paused){ play(); } else { bgm.pause(); btn.classList.add('paused'); btn.classList.remove('playing'); }
+    if(bgm.paused){ userPaused = false; tryPlay(true); }
+    else { userPaused = true; bgm.pause(); setBtn(false); showHint('音乐已暂停', 2000); }
+  });
+
+  /* 音频状态反馈 */
+  bgm.addEventListener('playing', function(){ setBtn(true); hideHint(); });
+  bgm.addEventListener('pause', function(){ if(!userPaused) setBtn(false); });
+  bgm.addEventListener('stalled', function(){ if(!bgm.paused) showHint('音乐缓冲中…', 4000); });
+  bgm.addEventListener('error', function(){
+    setBtn(false);
+    showHint('音乐加载失败，请检查网络后刷新页面', 8000);
+  });
+  bgm.addEventListener('canplay', function(){
+    if(started && bgm.paused && !userPaused) tryPlay(false);
   });
 
   /* 滚动浮现 */
