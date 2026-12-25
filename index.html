@@ -24,6 +24,7 @@
   .gate .xi{font-size:120px;color:var(--gold);animation:xiIn 1.4s ease both;}
   .gate .g-name{margin-top:44px;font-size:40px;letter-spacing:6px;color:var(--ink);animation:fadeUp 1.2s .35s ease both;}
   .gate .g-date{margin-top:20px;font-size:24px;letter-spacing:8px;color:var(--muted);animation:fadeUp 1.2s .55s ease both;}
+  .gate .g-addr{animation:fadeUp 1.2s .78s ease both;}
   .gate .g-tap{margin-top:88px;font-size:24px;letter-spacing:10px;color:var(--gold);animation:breath 2.2s ease-in-out infinite;}
   @keyframes xiIn{from{opacity:0;transform:scale(.6) rotate(-14deg);}to{opacity:1;transform:none;}}
   @keyframes breath{0%,100%{opacity:.35;}50%{opacity:1;}}
@@ -62,8 +63,15 @@
   .kb img{transform:scale(1.12);transition:transform 9s ease-out;}
   .kb.in img{transform:scale(1);}
 
-  /* ---------- 封面 ---------- */
+  /* ---------- 封面（开门后依次浮现） ---------- */
   .cover{position:relative;height:1500px;overflow:hidden;}
+  body.started .cover .top h1{animation:aStamp2 1.15s .05s cubic-bezier(.2,1.15,.35,1) both;}
+  body.started .cover .top .en{animation:aUp 1s .5s cubic-bezier(.16,.84,.28,1) both;}
+  body.started .cover .bottom .names{animation:aUp 1.15s .2s cubic-bezier(.16,.84,.28,1) both;}
+  body.started .cover .bottom .rule{transform-origin:center;animation:aDrawX 1.1s .7s cubic-bezier(.16,.84,.28,1) both;}
+  body.started .cover .bottom .sub{animation:aUp 1s .95s cubic-bezier(.16,.84,.28,1) both;}
+  @keyframes aStamp2{0%{opacity:0;transform:scale(2.2) rotate(-10deg);filter:blur(6px);}
+    100%{opacity:1;transform:none;filter:blur(0);}}
   .cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
   .cover .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,20,20,.42) 0%,rgba(20,20,20,.10) 30%,rgba(20,20,20,0) 52%,rgba(20,20,20,.68) 100%);}
   .cover .top{position:absolute;top:64px;left:0;right:0;text-align:center;color:#fff;}
@@ -175,7 +183,7 @@
   .pola{position:absolute;width:620px;background:#fff;box-sizing:border-box;}
   .pola .pic{position:relative;height:700px;overflow:hidden;}
   .pola .pic img{width:100%;height:100%;object-fit:cover;}
-  .pola.front{left:130px;top:60px;padding:24px 24px 124px;transform:rotate(-2.4deg);z-index:2;
+  .pola.front{--rot:-2.4deg;left:130px;top:60px;padding:24px 24px 124px;transform:rotate(-2.4deg);z-index:2;
     box-shadow:0 14px 30px rgba(0,0,0,.12),0 30px 70px rgba(0,0,0,.18);}
   .pola.front .pic img{object-position:46% 24%;}
   .pola .brk{position:absolute;width:46px;height:46px;z-index:4;pointer-events:none;
@@ -187,6 +195,164 @@
     font-weight:400;margin-bottom:12px;}
   .pola .hand i{display:block;font-style:normal;font-size:26px;color:#7d7263;letter-spacing:3px;}
 
+
+
+  /* 伍 · 主纱双联（一竖一横） */
+  .s-dip{position:relative;height:840px;padding:20px 0 40px;}
+  .s-dip .a,.s-dip .b{position:absolute;overflow:hidden;box-shadow:0 24px 62px rgba(0,0,0,.16);}
+  .s-dip .a{left:0;top:0;width:420px;height:740px;}
+  .s-dip .b{right:0;top:44px;width:420px;height:300px;border:14px solid #fff;}
+  .s-dip .a img,.s-dip .b img{width:100%;height:100%;object-fit:cover;}
+  .s-dip .a img{object-position:50% 24%;}
+  .s-dip .b img{object-position:50% 50%;}
+  .s-dip .rule{position:absolute;right:0;top:668px;width:232px;height:1px;transform-origin:right center;
+    background:linear-gradient(90deg,rgba(184,154,90,0),var(--gold));}
+  .s-dip .dia{position:absolute;right:1px;top:708px;width:11px;height:11px;z-index:2;
+    background:var(--gold);transform:rotate(45deg);}
+  .s-dip .tag{position:absolute;right:0;top:430px;width:420px;text-align:right;}
+  .s-dip .tag .n{font-size:19px;color:var(--gold);letter-spacing:5px;}
+  .s-dip .tag .t{margin-top:14px;font-size:31px;letter-spacing:7px;font-weight:500;}
+  .s-dip .tag .q{margin-top:16px;font-size:22px;color:var(--muted);letter-spacing:4px;}
+
+  /* 陆 · 古装 双圆 + 底横条 */
+  .s-circ{position:relative;height:1140px;padding:30px 0 0;}
+  .s-circ .c1{position:absolute;left:162px;top:0;width:556px;height:556px;overflow:hidden;
+    border-radius:50%;box-shadow:0 26px 66px rgba(0,0,0,.18);}
+  .s-circ .c2{position:absolute;left:600px;top:470px;width:250px;height:250px;overflow:hidden;
+    border-radius:50%;border:12px solid #fff;box-shadow:0 18px 44px rgba(0,0,0,.18);z-index:3;}
+  .s-circ .c1 img,.s-circ .c2 img{width:100%;height:100%;object-fit:cover;}
+  .s-circ .c1 img{object-position:50% 11%;}
+  .s-circ .c2 img{object-position:50% 13%;}
+  .s-circ .ring{position:absolute;left:140px;top:-22px;width:600px;height:600px;border-radius:50%;
+    border:1px solid rgba(184,154,90,.42);z-index:0;}
+  .s-circ .strip{position:absolute;left:40px;top:700px;width:800px;height:290px;overflow:hidden;
+    box-shadow:0 20px 52px rgba(0,0,0,.15);}
+  .s-circ .strip img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;}
+  .s-circ .cap{position:absolute;left:0;right:0;top:1042px;text-align:center;}
+
+  /* 柒 · 户外 双拱门 + 中金线 */
+  .s-gate2{position:relative;height:960px;padding:20px 0 0;}
+  .s-gate2 .p{position:absolute;top:0;width:380px;height:770px;overflow:hidden;
+    border-radius:190px 190px 8px 8px;box-shadow:0 24px 60px rgba(0,0,0,.16);}
+  .s-gate2 .p img{width:100%;height:100%;object-fit:cover;}
+  .s-gate2 .p.l{left:0;}
+  .s-gate2 .p.l img{object-position:50% 36%;}
+  .s-gate2 .p.r img{object-position:50% 27%;}
+  .s-gate2 .p.r{left:500px;}
+  .s-gate2 .p::after{content:"";position:absolute;inset:16px;pointer-events:none;
+    border:1px solid rgba(255,255,255,.5);border-radius:174px 174px 4px 4px;}
+  .s-gate2 .seam{position:absolute;left:439px;top:190px;width:2px;height:340px;z-index:3;
+    background:linear-gradient(180deg,rgba(184,154,90,0),var(--gold) 30%,var(--gold) 70%,rgba(184,154,90,0));
+    transform-origin:center top;}
+  .s-gate2 .dia{position:absolute;left:433px;top:546px;width:13px;height:13px;z-index:3;
+    background:var(--gold);transform:rotate(45deg);}
+  .s-gate2 .cap{position:absolute;left:0;right:0;top:814px;text-align:center;}
+
+  /* 捌 · 粉色 散落三张 */
+  .s-scat{position:relative;height:1180px;padding:40px 0 0;}
+  .s-scat .cd{position:absolute;background:#fff;padding:16px 16px 46px;box-sizing:border-box;
+    --rot:0deg;transform:rotate(var(--rot));
+    box-shadow:0 16px 34px rgba(0,0,0,.12),0 30px 66px rgba(0,0,0,.16);}
+  .s-scat .cd img{display:block;width:100%;object-fit:cover;}
+  .s-scat .cd.c1{left:0;top:30px;width:372px;--rot:-6deg;}
+  .s-scat .cd.c1 img{height:452px;object-position:50% 24%;}
+  .s-scat .cd.c2{right:0;top:26px;width:336px;--rot:4.5deg;}
+  .s-scat .cd.c2 img{height:412px;object-position:50% 26%;}
+  .s-scat .cd.c3{left:172px;top:486px;width:468px;--rot:-3deg;z-index:3;}
+  .s-scat .cd.c3 img{height:294px;object-position:50% 42%;}
+  .s-scat .cd b{position:absolute;left:22px;top:26px;font-weight:400;font-size:15px;
+    color:var(--gold);letter-spacing:4px;}
+  .s-scat .cap{position:absolute;left:0;right:0;top:960px;text-align:center;}
+  .s-scat .orn{position:absolute;right:14px;top:846px;z-index:1;font-size:64px;line-height:1;
+    color:rgba(184,154,90,.30);}
+
+  /* 通用题注（新卡） */
+  .s-circ .cap .n,.s-gate2 .cap .n,.s-scat .cap .n{font-size:19px;color:var(--gold);letter-spacing:5px;}
+  .s-circ .cap .t,.s-gate2 .cap .t,.s-scat .cap .t{margin-top:9px;font-size:31px;
+    letter-spacing:8px;font-weight:500;}
+  .s-circ .cap .q,.s-gate2 .cap .q,.s-scat .cap .q{margin-top:14px;font-size:22px;
+    color:var(--muted);letter-spacing:4px;}
+
+  /* ---------- 切换转场 ---------- */
+  .s-arch.in .ph{animation:aWipe 1.25s cubic-bezier(.16,.84,.28,1) both;}
+  .s-arch.in .glow{animation:aGrow 1.4s .35s cubic-bezier(.16,.84,.28,1) both;}
+  .s-wide.in .ph{animation:aPush 1.7s cubic-bezier(.16,.84,.28,1) both;}
+  .s-wide.in .xi-seal{animation:aStamp 1s .55s cubic-bezier(.2,1.3,.4,1) both;}
+  .s-frame.in .fr{animation:aWipeX 1.05s cubic-bezier(.16,.84,.28,1) both;}
+  .s-frame.in .ph{animation:aWipe 1.15s .3s cubic-bezier(.16,.84,.28,1) both;}
+  .s-frame.in .sn{animation:aDown .8s .2s both;}
+  .s-pola.in .pola.front{animation:aDrop 1.2s cubic-bezier(.18,.9,.28,1) both;}
+  .s-pola.in .brk{animation:aGrow .8s .85s cubic-bezier(.2,1.4,.4,1) both;}
+  .s-dip.in .a{animation:aLeft 1.15s cubic-bezier(.16,.84,.28,1) both;}
+  .s-dip.in .b{animation:aRight 1.15s .22s cubic-bezier(.16,.84,.28,1) both;}
+  .s-dip.in .rule{animation:aDrawX .9s 1.15s cubic-bezier(.16,.84,.28,1) both;}
+  .s-dip.in .dia{animation:aDia .7s 1.9s cubic-bezier(.2,1.4,.4,1) both;}
+  .s-circ.in .c1{animation:aGrow 1.15s cubic-bezier(.16,.84,.28,1) both;}
+  .s-circ.in .ring{animation:aRing 1.5s .25s cubic-bezier(.16,.84,.28,1) both;}
+  .s-circ.in .c2{animation:aGrow 1s .5s cubic-bezier(.16,.84,.28,1) both;}
+  .s-circ.in .strip{animation:aWipeX 1.2s .35s cubic-bezier(.16,.84,.28,1) both;}
+  .s-gate2.in .p.l{animation:aLeft 1.2s cubic-bezier(.16,.84,.28,1) both;}
+  .s-gate2.in .p.r{animation:aRight 1.2s .18s cubic-bezier(.16,.84,.28,1) both;}
+  .s-gate2.in .seam{animation:aDraw 1.1s .55s ease both;}
+  .s-gate2.in .dia{animation:aDia .7s 1.4s cubic-bezier(.2,1.4,.4,1) both;}
+  .s-scat.in .c1{animation:aDrop 1.15s cubic-bezier(.18,.9,.28,1) both;}
+  .s-scat.in .c2{animation:aDrop 1.15s .2s cubic-bezier(.18,.9,.28,1) both;}
+  .s-scat.in .c3{animation:aDrop 1.15s .4s cubic-bezier(.18,.9,.28,1) both;}
+  .s-scat.in .orn{animation:aGrow 1.1s .7s cubic-bezier(.16,.84,.28,1) both;}
+  /* 题注逐行升起（壹 / 叁 等用 .stg 包裹） */
+  .shot.in .stg > *{animation:aUp .95s both;}
+  .shot.in .stg > *:nth-child(1){animation-delay:.45s;}
+  .shot.in .stg > *:nth-child(2){animation-delay:.6s;}
+  .shot.in .stg > *:nth-child(3){animation-delay:.75s;}
+  .shot.in .stg > *:nth-child(4){animation-delay:.9s;}
+  .gallery .head.in h2{animation:aUp 1s both;}
+  .gallery .head.in p{animation:aUp 1s .2s both;}
+  .close .txt h2.in{animation:aUp 1.1s both;}
+  .close .txt p.in{animation:aUp 1.1s .25s both;}
+  @keyframes aWipe{from{clip-path:inset(100% 0 0 0);}to{clip-path:inset(0 0 0 0);}}
+  @keyframes aWipeX{from{clip-path:inset(0 100% 0 0);}to{clip-path:inset(0 0 0 0);}}
+  @keyframes aPush{from{opacity:.25;transform:scale(1.2);}to{opacity:1;transform:scale(1);}}
+  @keyframes aUp{from{opacity:0;transform:translateY(52px);}to{opacity:1;transform:none;}}
+  @keyframes aDown{from{opacity:0;transform:translateY(-34px);}to{opacity:1;transform:none;}}
+  @keyframes aLeft{from{opacity:0;transform:translateX(-88px);}to{opacity:1;transform:none;}}
+  @keyframes aRight{from{opacity:0;transform:translateX(88px);}to{opacity:1;transform:none;}}
+  @keyframes aGrow{from{opacity:0;transform:scale(.6);}to{opacity:1;transform:scale(1);}}
+  @keyframes aRing{from{opacity:0;transform:scale(.72);}to{opacity:1;transform:scale(1);}}
+  @keyframes aDraw{from{transform:scaleY(0);}to{transform:scaleY(1);}}
+  @keyframes aDrawX{from{opacity:0;transform:scaleX(0);}to{opacity:1;transform:scaleX(1);}}
+  @keyframes aDia{from{opacity:0;transform:rotate(45deg) scale(.2);}
+    to{opacity:1;transform:rotate(45deg) scale(1);}}
+  @keyframes aStamp{0%{opacity:0;transform:rotate(-16deg) scale(2.4);}
+    55%{opacity:1;}78%{transform:rotate(4deg) scale(.92);}
+    100%{opacity:1;transform:rotate(2deg) scale(1);}}
+  @keyframes aDrop{0%{opacity:0;transform:translateY(-140px) rotate(calc(var(--rot,0deg) - 12deg)) scale(.94);}
+    55%{opacity:1;}80%{transform:translateY(0) rotate(calc(var(--rot,0deg) + 2deg)) scale(1);}
+    100%{opacity:1;transform:translateY(0) rotate(var(--rot,0deg)) scale(1);}}
+  /* 顶部阅读进度 + 开门页地址 */
+  .prog{position:fixed;left:0;top:0;height:4px;width:0;z-index:76;
+    background:linear-gradient(90deg,#b89a5a,#e6cf9a);box-shadow:0 0 12px rgba(184,154,90,.5);}
+  .g-addr{margin-top:16px;font-size:15px;letter-spacing:.12em;color:rgba(255,255,255,.74);}
+  /* 章节装饰线与逐行浮现（每个区块自己的切换动作） */
+  .letter .orn.in .l{transform-origin:center;animation:aDrawX 1.1s .1s cubic-bezier(.16,.84,.28,1) both;}
+  .letter .orn.in .d{animation:aGrow .8s .6s cubic-bezier(.2,1.4,.4,1) both;}
+  .letter.in h2.serif{animation:aWipe 1.15s cubic-bezier(.16,.84,.28,1) both;}
+  .info .date.in{animation:aWipe 1.2s .15s cubic-bezier(.16,.84,.28,1) both;}
+  .info .lunar.in{animation:aUp 1s .5s cubic-bezier(.16,.84,.28,1) both;}
+  .info .row.in .l{transform-origin:center;animation:aDrawX 1.1s .35s cubic-bezier(.16,.84,.28,1) both;}
+  .info .row.in .d{animation:aGrow .8s .9s cubic-bezier(.2,1.4,.4,1) both;}
+  .info .venue.in small{animation:aUp 1s .45s cubic-bezier(.16,.84,.28,1) both;}
+  .footer .line{transform-origin:center;}
+  .footer .line.in{animation:aDrawX 1.2s .3s cubic-bezier(.16,.84,.28,1) both;}
+  .close.in .veil{animation:aFadeIn 1.6s both;}
+  @keyframes aFadeIn{from{opacity:0;}to{opacity:1;}}
+
+  @media (prefers-reduced-motion: reduce){
+    .shot.in *,.shot.in,*.in{animation:none!important;}
+    .reveal{opacity:1!important;transform:none!important;}
+    .kb img{transform:none!important;}
+    #petals{display:none!important;}
+    .gate .xi{animation:none!important;}
+  }
 
   /* ---------- 封底 ---------- */
   .close{position:relative;height:1240px;overflow:hidden;}
@@ -203,14 +369,17 @@
 
   @keyframes fadeUp{from{opacity:0;transform:translateY(40px);}to{opacity:1;transform:none;}}
 </style>
+  <noscript><style>.reveal{opacity:1!important;transform:none!important;}</style></noscript>
 </head>
 <body>
+  <div class="prog" id="prog"></div>
 
   <!-- 开场 -->
   <div class="gate" id="gate">
     <div class="xi serif">囍</div>
     <div class="g-name serif">肖传胜 &nbsp;&amp;&nbsp; 刘畅</div>
     <div class="g-date serif">2027.02.11 · 老来饭店</div>
+    <div class="g-addr">安徽省淮北市濉溪县沱河路88号</div>
     <div class="g-tap">— 轻触开启请柬 —</div>
   </div>
 
@@ -256,7 +425,8 @@
       <div class="date serif reveal">2027 · 02 · 11</div>
       <div class="lunar reveal">星期四 · 农历正月初六 · 宜嫁娶</div>
       <div class="row reveal"><div class="l"></div><div class="d" style="width:7px;height:7px;background:var(--gold);transform:rotate(45deg);"></div><div class="l"></div></div>
-      <div class="venue serif reveal">老来饭店<small>婚宴时间：2027年2月11日 当日<br>详细地址 · 敬请留意后续通知</small></div>
+      <div class="venue serif reveal">老来饭店<small>婚宴时间：2027年2月11日 当日<br>
+              安徽省淮北市濉溪县沱河路88号</small></div>
     </div>
   </section>
 
@@ -264,7 +434,7 @@
   <section class="gallery">
     <div class="head reveal">
       <h2 class="serif">我们的故事</h2>
-      <p>OUR MOMENTS · 四季与朝夕 皆是欢喜</p>
+      <p>OUR MOMENTS · 八帧光影 皆是欢喜</p>
     </div>
 
     <!-- 壹 · 拱门 -->
@@ -274,7 +444,7 @@
         <img src="assets/p1.jpg" alt="">
         <span class="inner"></span>
       </div>
-      <div class="cap-c">
+      <div class="cap-c stg">
         <div class="n">壹 · NO.1</div>
         <div class="t serif">主纱 · 窗前</div>
         <div class="l"></div>
@@ -301,7 +471,7 @@
     <div class="shot s-frame reveal">
       <div class="fr"></div>
       <div class="sn">叁 · NO.3</div>
-      <div class="capv">
+      <div class="capv stg">
         <span class="q q2">与你同行</span>
         <span class="q q1">山河远阔</span>
         <span class="l"></span>
@@ -315,7 +485,59 @@
       <div class="pola front">
         <span class="brk tl"></span><span class="brk br"></span>
         <div class="pic kb"><img src="assets/p4.jpg" alt=""></div>
-        <div class="hand serif"><b>肆 · NO.4 · 甜粉花窗</b><i>柴米油盐 · 皆是浪漫</i></div>
+        <div class="hand serif stg"><b>肆 · NO.4 · 甜粉花窗</b><i>柴米油盐 · 皆是浪漫</i></div>
+      </div>
+    </div>
+
+    <!-- 伍 · 主纱双联 -->
+    <div class="shot s-dip reveal">
+      <div class="rule"></div>
+      <div class="dia"></div>
+      <div class="a kb"><img src="assets/p6.jpg" alt=""></div>
+      <div class="b kb"><img src="assets/p5.jpg" alt=""></div>
+      <div class="tag stg">
+        <div class="n">伍 · NO.5</div>
+        <div class="t serif">白纱 · 逆光</div>
+        <div class="q">执手相看 · 岁月皆甜</div>
+      </div>
+    </div>
+
+    <!-- 陆 · 古装双圆 + 横条 -->
+    <div class="shot s-circ reveal">
+      <div class="ring"></div>
+      <div class="c1 kb"><img src="assets/p7.jpg" alt=""></div>
+      <div class="c2 kb"><img src="assets/p8.jpg" alt=""></div>
+      <div class="strip kb"><img src="assets/p9.jpg" alt=""></div>
+      <div class="cap stg">
+        <div class="n">陆 · NO.6</div>
+        <div class="t serif">团扇 · 结发</div>
+        <div class="q">桃之夭夭 · 灼灼其华</div>
+      </div>
+    </div>
+
+    <!-- 柒 · 户外双拱门 -->
+    <div class="shot s-gate2 reveal">
+      <div class="p l kb"><img src="assets/p10.jpg" alt=""></div>
+      <div class="p r kb"><img src="assets/p11.jpg" alt=""></div>
+      <div class="seam"></div>
+      <div class="dia"></div>
+      <div class="cap stg">
+        <div class="n">柒 · NO.7</div>
+        <div class="t serif">青山 · 为誓</div>
+        <div class="q">天地为证 · 日月为名</div>
+      </div>
+    </div>
+
+    <!-- 捌 · 粉色散落三张 -->
+    <div class="shot s-scat reveal">
+      <div class="cd c1 kb"><img src="assets/p12.jpg" alt=""><b>NO.8 · 一</b></div>
+      <div class="cd c2 kb"><img src="assets/p13.jpg" alt=""><b>NO.8 · 二</b></div>
+      <div class="cd c3 kb"><img src="assets/p14.jpg" alt=""><b>NO.8 · 三</b></div>
+      <div class="orn serif">囍</div>
+      <div class="cap stg">
+        <div class="n">捌 · NO.8</div>
+        <div class="t serif">欢笑 · 日常</div>
+        <div class="q">有你在处 · 即是暖春</div>
       </div>
     </div>
   </section>
@@ -332,9 +554,9 @@
 
   <!-- 页脚 -->
   <footer class="footer">
-    <div class="names serif">肖传胜 &amp; 刘畅</div>
-    <div class="line"></div>
-    <p>婚礼 · 敬备喜宴 · 恭候台光<br>OUR WEDDING · 2027.02.11</p>
+    <div class="names serif reveal">肖传胜 &amp; 刘畅</div>
+    <div class="line reveal"></div>
+    <p class="reveal">婚礼 · 敬备喜宴 · 恭候台光<br>OUR WEDDING · 2027.02.11</p>
   </footer>
 
 <script>
@@ -394,6 +616,7 @@
   }
   function open(){
     if(started) return; started = true;
+    document.body.classList.add('started');
     gate.classList.add('gone');
     tryPlay(true);
     /* 若自动播放被拦截，2.5 秒后显示手动播放按钮 */
@@ -433,11 +656,30 @@
     if(started && bgm.paused && !userPaused) showStartBtn();
   });
 
-  /* 滚动浮现 */
-  var io = new IntersectionObserver(function(es){
-    es.forEach(function(en){ if(en.isIntersecting){ en.target.classList.add('in'); } });
-  }, {threshold:.18});
-  document.querySelectorAll('.reveal, .kb').forEach(function(el){ io.observe(el); });
+  /* 滚动浮现：用位置检测（不依赖 IntersectionObserver / requestAnimationFrame，
+     微信老版 WebView、X5 内核同样可用；每个区块进入视野时触发动效） */
+  var SEL = '.reveal, .kb, .letter, .close';
+  function reveal(){
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var list = document.querySelectorAll(SEL);
+    for(var i=0;i<list.length;i++){
+      var el = list[i];
+      if(el.classList.contains('in')) continue;
+      var r = el.getBoundingClientRect();
+      if(r.width === 0 && r.height === 0) continue;
+      if(r.top < vh*0.9 && r.bottom > -vh*0.2){ el.classList.add('in'); }
+    }
+  }
+  var ticking = false;
+  function kick(){
+    if(ticking) return; ticking = true;
+    setTimeout(function(){ ticking = false; reveal(); }, 50);
+  }
+  window.addEventListener('scroll', kick, {passive:true});
+  window.addEventListener('resize', kick);
+  window.addEventListener('load', reveal);
+  reveal();
+  setInterval(reveal, 1500);   /* 兜底：scroll 事件丢失或首次布局未完成 */
 
   /* 金色花瓣 */
   var cv = document.getElementById('petals'), ctx = cv.getContext('2d');
@@ -468,6 +710,18 @@
     requestAnimationFrame(tick);
   }
   requestAnimationFrame(tick);
+
+  /* 顶部阅读进度 */
+  var prog = document.getElementById('prog');
+  function updProg(){
+    var d = document.documentElement;
+    var max = d.scrollHeight - window.innerHeight;
+    var y = window.pageYOffset || d.scrollTop || 0;
+    prog.style.width = (max > 0 ? Math.min(1, y/max) : 0)*100 + '%';
+  }
+  window.addEventListener('scroll', updProg, {passive:true});
+  window.addEventListener('resize', updProg);
+  updProg();
 })();
 </script>
 
