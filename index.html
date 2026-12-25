@@ -108,13 +108,85 @@
   .gallery .head{text-align:center;margin-bottom:80px;}
   .gallery .head h2{font-size:46px;font-weight:600;letter-spacing:12px;}
   .gallery .head p{margin-top:20px;font-size:22px;letter-spacing:8px;color:var(--muted);}
-  .shot{margin-bottom:96px;}
-  .shot .ph{position:relative;overflow:hidden;}
-  .shot img{width:100%;height:760px;object-fit:cover;}
-  .shot .cap{display:flex;align-items:baseline;gap:24px;margin-top:26px;}
-  .shot .cap .n{font-size:20px;color:var(--gold);letter-spacing:4px;}
-  .shot .cap .t{font-size:27px;letter-spacing:6px;font-weight:500;}
-  .shot .cap .l{flex:1;height:1px;background:var(--line);}
+  .shot{position:relative;margin-bottom:120px;}
+  .ghost{position:absolute;font-size:230px;line-height:.8;font-weight:600;
+    color:rgba(184,154,90,.13);z-index:0;pointer-events:none;user-select:none;}
+
+  /* 壹 · 拱门式 */
+  .s-arch{padding-top:40px;}
+  .s-arch .ghost{top:-46px;left:26px;font-size:190px;}
+  .s-arch .ph{position:relative;width:620px;height:900px;margin:0 auto;overflow:hidden;
+    border-radius:310px 310px 10px 10px;box-shadow:0 26px 70px rgba(0,0,0,.16);z-index:1;}
+  .s-arch .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 32%;}
+  .s-arch .ph .inner{position:absolute;inset:18px;pointer-events:none;z-index:2;
+    border:1px solid rgba(255,255,255,.6);border-radius:292px 292px 4px 4px;}
+  .s-arch .ph .glow{position:absolute;left:50%;top:-60px;width:520px;height:520px;transform:translateX(-50%);
+    border:1px solid rgba(184,154,90,.35);border-radius:50%;z-index:0;pointer-events:none;}
+  .cap-c{position:relative;z-index:2;text-align:center;margin-top:52px;}
+  .cap-c .n{font-size:20px;color:var(--gold);letter-spacing:6px;}
+  .cap-c .t{margin-top:16px;font-size:30px;letter-spacing:8px;font-weight:500;}
+  .cap-c .l{width:52px;height:1px;background:var(--gold);margin:24px auto;opacity:.7;}
+  .cap-c .q{font-size:23px;color:var(--muted);letter-spacing:4px;}
+
+  /* 贰 · 全幅叠字 */
+  .s-wide{margin-left:-100px;margin-right:-100px;margin-bottom:130px;}
+  .s-wide .ph{position:relative;height:940px;overflow:hidden;}
+  .s-wide .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;
+    filter:brightness(1.07) saturate(1.03) contrast(1.02);}
+  .s-wide .ph .veil2{position:absolute;inset:0;
+    background:linear-gradient(180deg,rgba(18,8,8,.34) 0%,rgba(18,8,8,0) 30%,rgba(18,8,8,.50) 72%,rgba(18,8,8,.86) 100%),
+               linear-gradient(72deg,rgba(18,8,8,.62) 0%,rgba(18,8,8,.22) 40%,rgba(18,8,8,0) 62%);}
+  .s-wide .ph .txt{position:absolute;left:86px;bottom:80px;color:#fff;z-index:3;}
+  .s-wide .ph .txt .n{font-size:22px;letter-spacing:8px;color:#e6cf9a;}
+  .s-wide .ph .txt .t{margin-top:18px;font-size:46px;letter-spacing:10px;font-weight:500;
+    text-shadow:0 2px 22px rgba(0,0,0,.75),0 0 40px rgba(0,0,0,.4);}
+  .s-wide .ph .txt .q{margin-top:22px;font-size:24px;letter-spacing:5px;color:rgba(255,255,255,.9);
+    text-shadow:0 1px 12px rgba(0,0,0,.5);}
+  .s-wide .ph .txt .bar{width:64px;height:2px;background:#e6cf9a;margin-top:30px;}
+  .s-wide .xi-seal{position:absolute;right:70px;top:66px;width:88px;height:112px;z-index:3;
+    display:flex;align-items:center;justify-content:center;transform:rotate(2deg);
+    background:linear-gradient(160deg,#b3242c,#8d1a22);color:#f7e7c8;font-size:50px;
+    border-radius:4px;box-shadow:0 10px 28px rgba(60,8,10,.45),inset 0 0 0 1px rgba(255,255,255,.22);}
+  .s-wide .xi-seal::after{content:"";position:absolute;inset:7px;border:1px solid rgba(247,231,200,.55);}
+
+  /* 叁 · 偏移双框 + 竖排题字 */
+  .s-frame{position:relative;padding:80px 0 100px;height:990px;}
+  .s-frame .fr{position:absolute;left:160px;top:40px;width:710px;height:850px;
+    border:1px solid rgba(184,154,90,.7);z-index:0;}
+  .s-frame .fr::after{content:"";position:absolute;left:-1px;top:-1px;width:14px;height:14px;
+    border-left:3px solid var(--gold);border-top:3px solid var(--gold);}
+  .s-frame .ph{position:absolute;left:190px;top:70px;width:650px;height:790px;overflow:hidden;z-index:1;
+    box-shadow:0 22px 56px rgba(0,0,0,.15);}
+  .s-frame .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;}
+  .s-frame .sn{position:absolute;left:4px;top:0;z-index:2;font-size:19px;color:var(--gold);letter-spacing:5px;}
+  .s-frame .capv{position:absolute;left:2px;top:56px;z-index:2;
+    display:flex;flex-direction:row;align-items:flex-start;gap:17px;}
+  .s-frame .capv > *{writing-mode:vertical-rl;text-orientation:upright;white-space:nowrap;
+    text-combine-upright:none;}
+  .s-frame .capv .t{font-size:31px;letter-spacing:8px;font-weight:500;color:#333;order:4;}
+  .s-frame .capv .l{width:1px;height:270px;background:linear-gradient(180deg,var(--gold),rgba(184,154,90,0));
+    opacity:.85;order:3;margin-top:4px;}
+  .s-frame .capv .q{font-size:23px;color:#6f6a5e;letter-spacing:7px;}
+  .s-frame .capv .q1{order:2;}
+  .s-frame .capv .q2{order:1;}
+
+  /* 肆 · 拍立得（叠放两张相纸） */
+  .s-pola{position:relative;padding:60px 0 90px;height:990px;}
+  .pola{position:absolute;width:620px;background:#fff;box-sizing:border-box;}
+  .pola .pic{position:relative;height:700px;overflow:hidden;}
+  .pola .pic img{width:100%;height:100%;object-fit:cover;}
+  .pola.front{left:130px;top:60px;padding:24px 24px 124px;transform:rotate(-2.4deg);z-index:2;
+    box-shadow:0 14px 30px rgba(0,0,0,.12),0 30px 70px rgba(0,0,0,.18);}
+  .pola.front .pic img{object-position:46% 24%;}
+  .pola .brk{position:absolute;width:46px;height:46px;z-index:4;pointer-events:none;
+    filter:drop-shadow(0 1px 3px rgba(0,0,0,.45));}
+  .pola .brk.tl{left:46px;top:46px;border-left:2px solid var(--gold);border-top:2px solid var(--gold);}
+  .pola .brk.br{right:46px;bottom:146px;border-right:2px solid var(--gold);border-bottom:2px solid var(--gold);}
+  .pola .hand{position:absolute;left:0;right:0;bottom:38px;text-align:center;}
+  .pola .hand b{display:block;font-size:18px;color:var(--gold);letter-spacing:6px;
+    font-weight:400;margin-bottom:12px;}
+  .pola .hand i{display:block;font-style:normal;font-size:26px;color:#7d7263;letter-spacing:3px;}
+
 
   /* ---------- 封底 ---------- */
   .close{position:relative;height:1240px;overflow:hidden;}
@@ -188,31 +260,63 @@
     </div>
   </section>
 
-  <!-- 照片集 -->
+  <!-- 照片集 · 四种编排 -->
   <section class="gallery">
-    <div class="head">
-      <h2 class="serif reveal">我们的故事</h2>
-      <p class="reveal">OUR MOMENTS · 四季与朝夕，皆是欢喜</p>
+    <div class="head reveal">
+      <h2 class="serif">我们的故事</h2>
+      <p>OUR MOMENTS · 四季与朝夕 皆是欢喜</p>
     </div>
 
-    <div class="shot reveal">
-      <div class="ph kb"><img src="assets/p1.jpg" alt=""></div>
-      <div class="cap"><span class="n">壹</span><span class="t">主纱 · 窗前</span><div class="l"></div><span class="n">白纱初着，许你一生</span></div>
+    <!-- 壹 · 拱门 -->
+    <div class="shot s-arch reveal">
+      <div class="ghost serif">壹</div>
+      <div class="ph kb">
+        <img src="assets/p1.jpg" alt="">
+        <span class="inner"></span>
+      </div>
+      <div class="cap-c">
+        <div class="n">壹 · NO.1</div>
+        <div class="t serif">主纱 · 窗前</div>
+        <div class="l"></div>
+        <div class="q">白纱初着 · 许你一生</div>
+      </div>
     </div>
 
-    <div class="shot reveal">
-      <div class="ph kb"><img src="assets/p2.jpg" alt=""></div>
-      <div class="cap"><span class="n">贰</span><span class="t">中式 · 囍</span><div class="l"></div><span class="n">凤冠霞帔，十里红妆</span></div>
+    <!-- 贰 · 全幅叠字 -->
+    <div class="shot s-wide reveal">
+      <div class="ph kb">
+        <img src="assets/p2.jpg" alt="">
+        <div class="veil2"></div>
+        <div class="xi-seal serif">囍</div>
+        <div class="txt">
+          <div class="n">贰 · NO.2</div>
+          <div class="t serif">中式 · 囍</div>
+          <div class="q">凤冠霞帔 · 十里红妆</div>
+          <div class="bar"></div>
+        </div>
+      </div>
     </div>
 
-    <div class="shot reveal">
+    <!-- 叁 · 偏移双框 -->
+    <div class="shot s-frame reveal">
+      <div class="fr"></div>
+      <div class="sn">叁 · NO.3</div>
+      <div class="capv">
+        <span class="q q2">与你同行</span>
+        <span class="q q1">山河远阔</span>
+        <span class="l"></span>
+        <span class="t serif">户外 · 花拱门</span>
+      </div>
       <div class="ph kb"><img src="assets/p3.jpg" alt=""></div>
-      <div class="cap"><span class="n">叁</span><span class="t">户外 · 花拱门</span><div class="l"></div><span class="n">山河远阔，与你同行</span></div>
     </div>
 
-    <div class="shot reveal">
-      <div class="ph kb"><img src="assets/p4.jpg" alt=""></div>
-      <div class="cap"><span class="n">肆</span><span class="t">甜粉 · 花窗</span><div class="l"></div><span class="n">柴米油盐，皆是浪漫</span></div>
+    <!-- 肆 · 拍立得 -->
+    <div class="shot s-pola reveal">
+      <div class="pola front">
+        <span class="brk tl"></span><span class="brk br"></span>
+        <div class="pic kb"><img src="assets/p4.jpg" alt=""></div>
+        <div class="hand serif"><b>肆 · NO.4 · 甜粉花窗</b><i>柴米油盐 · 皆是浪漫</i></div>
+      </div>
     </div>
   </section>
 
