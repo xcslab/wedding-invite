@@ -137,7 +137,7 @@
   <!-- 音乐 -->
   <div class="music paused" id="music"><div class="disc"></div><div class="note">♪</div></div>
   <div class="mhint" id="mhint"></div>
-  <audio id="bgm" src="assets/music-small.mp3" loop preload="auto" playsinline webkit-playsinline></audio>
+  <audio id="bgm" src="assets/music-loop.mp3" loop preload="auto" playsinline webkit-playsinline></audio>
   <canvas id="petals"></canvas>
 
   <!-- 封面 -->
@@ -230,7 +230,7 @@
   var bgm = document.getElementById('bgm');
   var btn = document.getElementById('music');
   var hint = document.getElementById('mhint');
-  var started = false, userPaused = false, hintTimer = null;
+  var started = false, userPaused = false, hintTimer = null, playPending = false;
 
   function showHint(msg, ms){
     hint.textContent = msg;
@@ -247,38 +247,40 @@
     else { btn.classList.remove('playing'); btn.classList.add('paused'); }
   }
   function tryPlay(fromUser){
-    if(!fromUser) userPaused = false;
+    if(fromUser) userPaused = false;
+    if(userPaused) return;
+    if(!bgm.paused){ setBtn(true); return; }
+    if(playPending) return;              /* 已有播放请求在等待，重复调用会触发 AbortError */
+    playPending = true;
     var p;
-    try { p = bgm.play(); } catch(e){ p = null; }
+    try { p = bgm.play(); } catch(e){ playPending = false; return; }
     if(p && p.then){
       p.then(function(){
+        playPending = false;
         setBtn(true);
         showHint('♪ 音乐播放中', 2000);
       }).catch(function(err){
-        setBtn(false);
+        playPending = false;
         var name = (err && err.name) ? err.name : '未知';
+        if(name === 'AbortError') return;   /* 良性：被后续 play/pause 打断，忽略 */
+        setBtn(false);
         var msg = (err && err.message) ? err.message : '无描述';
-        var rs = bgm.readyState, ns = bgm.networkState, src = bgm.currentSrc || '(空)';
-        showHint('播放失败 [' + name + '] ' + msg + ' | ready=' + rs + ' net=' + ns + ' src=' + src, 15000);
-        if(window.console) console.warn('audio play error:', name, msg, 'readyState=' + bgm.readyState, 'src=' + bgm.currentSrc);
+        showHint('播放失败 [' + name + '] ' + msg + ' | ready=' + bgm.readyState + ' net=' + bgm.networkState, 15000);
+        if(window.console) console.warn('audio play error:', name, msg, 'readyState=' + bgm.readyState, 'net=' + bgm.networkState);
       });
-    }
+    } else { playPending = false; }
   }
   function open(){
     if(started) return; started = true;
     gate.classList.add('gone');
-    showHint('音乐加载中…', 8000);
+    showHint('音乐加载中…', 10000);
     tryPlay(true);
-    /* 缓冲不足时自动重试（最多 5 次，间隔递增） */
-    var tries = 0;
-    function retry(){
-      if(bgm.paused && !userPaused && tries < 5){
-        tries++;
-        tryPlay(false);
-        setTimeout(retry, 1500 * tries);
+    /* 8 秒仍未出声则提示手动播放 */
+    setTimeout(function(){
+      if(started && bgm.paused && !userPaused){
+        showHint('音乐缓冲较慢，点右下角 ♪ 手动播放', 8000);
       }
-    }
-    setTimeout(retry, 2000);
+    }, 8000);
   }
   gate.addEventListener('click', open);
   gate.addEventListener('touchstart', open, {passive:true});
@@ -298,7 +300,10 @@
     showHint('音乐加载失败，请检查网络后刷新页面', 8000);
   });
   bgm.addEventListener('canplay', function(){
-    if(started && bgm.paused && !userPaused) tryPlay(false);
+    if(started && bgm.paused && !userPaused && !playPending) tryPlay(false);
+  });
+  bgm.addEventListener('canplaythrough', function(){
+    if(started && bgm.paused && !userPaused && !playPending) tryPlay(false);
   });
 
   /* 滚动浮现 */
